@@ -4,13 +4,10 @@ set -e
 
 export DOTFILES="${DOTFILES:-$HOME/.dotfiles}"
 
-# shellcheck source=/dev/null
-. "${DOTFILES}/utils.sh"
-
-for package in GitHub.cli Starship.Starship; do
-    if winget list --exact --id "$package" >/dev/null 2>&1; then
+while IFS= read -r package; do
+    if winget list --exact --id "$package" --source winget </dev/null >/dev/null 2>&1; then
         echo "$package already installed"
     else
-        winget install --exact --id "$package" --source winget
+        winget install --exact --id "$package" --source winget </dev/null
     fi
-done
+done <"${DOTFILES}/windows/packages.txt"

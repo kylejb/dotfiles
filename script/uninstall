@@ -33,4 +33,5 @@ find "$@" -maxdepth 2 -path "$DOTFILES" -prune -o -type l -print 2>/dev/null |
         rm "$link"
     done
 
+! is_windows || info 'Also delete the line that loads windows\profile.ps1 from your PowerShell profile.'
 success 'Symlinks removed. Your packages and the dotfiles repo are untouched.'

@@ -141,15 +141,24 @@ safe_link() {
     info "linked ~${_sl_target#"$HOME"} -> $_sl_src"
 }
 
+# Stop when Windows won't create symlinks.
+require_symlinks() {
+    _rs_probe="$(mktemp -u)"
+    ln -s "$DOTFILES/utils.sh" "$_rs_probe" 2>/dev/null ||
+        error 'Windows refused to create a symlink. Turn on Developer Mode in Settings, then run dot again.'
+    rm "$_rs_probe"
+}
+
 #####################
 # Topic scripts     #
 #####################
 
-# False for a topic script that has nothing to do on this OS.
+# False for a topic script that has nothing to do on this machine.
 topic_applies() {
     case "$1" in
     windows/*) is_windows ;;
     gnupg/* | linux/* | mise/* | ssh/* | uv/*) ! is_windows ;;
+    vscode/*) ! is_windows || command_exists code ;;
     esac
 }
 

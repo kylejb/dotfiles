@@ -20,13 +20,6 @@ export DOTFILES="${DOTFILES:-$HOME/.dotfiles}"
 
 is_personal || is_work || warn "no valid machine profile; write personal or work to $(profile_file)"
 
-require_symlinks() {
-    probe="$(mktemp -u)"
-    ln -s "$DOTFILES/utils.sh" "$probe" 2>/dev/null ||
-        error 'Windows refused to create a symlink. Turn on Developer Mode in Settings, then run dot -a.'
-    rm "$probe"
-}
-
 setup_symlinks() {
     title 'Creating symlinks'
 

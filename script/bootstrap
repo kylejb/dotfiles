@@ -91,6 +91,8 @@ set_macos_defaults() {
 main() {
     title 'Installing dotfiles...'
 
+    # Check before installing anything, because applying the config needs them.
+    ! is_windows || require_symlinks
     is_windows || init
     setup_profile
     install_tools

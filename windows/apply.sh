@@ -35,12 +35,15 @@ link_powershell_profile() {
         command_exists "$shell" || continue
         PROFILE_LINE="if (Test-Path '$script') { . '$script' }" "$shell" -NoProfile -Command '
             $path = $PROFILE.CurrentUserAllHosts
+            $line = $env:PROFILE_LINE
             if (Test-Path $path) {
-                if (Select-String -Path $path -SimpleMatch $env:PROFILE_LINE -Quiet) { exit 0 }
+                $text = "$(Get-Content -Path $path -Raw)"
+                if ($text.Contains($line)) { exit 0 }
+                if ($text -and -not $text.EndsWith("`n")) { $line = "`r`n$line" }
             } else {
                 New-Item -ItemType Directory -Force (Split-Path $path) | Out-Null
             }
-            Add-Content -Path $path -Value $env:PROFILE_LINE -ErrorAction Stop
+            Add-Content -Path $path -Value $line -ErrorAction Stop
             "==> added dotfiles to $path"
         '
     done

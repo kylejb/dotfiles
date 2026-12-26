@@ -26,3 +26,24 @@ report_gitconfig_overrides() {
 }
 
 report_gitconfig_overrides
+
+# Make each installed PowerShell load windows/profile.ps1. This adds one line,
+# because a PowerShell profile can hold the user's own settings.
+link_powershell_profile() {
+    script="$(cygpath -w "$DOTFILES/windows/profile.ps1")"
+    for shell in powershell pwsh; do
+        command_exists "$shell" || continue
+        PROFILE_LINE="if (Test-Path '$script') { . '$script' }" "$shell" -NoProfile -Command '
+            $path = $PROFILE.CurrentUserAllHosts
+            if (Test-Path $path) {
+                if (Select-String -Path $path -SimpleMatch $env:PROFILE_LINE -Quiet) { exit 0 }
+            } else {
+                New-Item -ItemType Directory -Force (Split-Path $path) | Out-Null
+            }
+            Add-Content -Path $path -Value $env:PROFILE_LINE -ErrorAction Stop
+            "==> added dotfiles to $path"
+        '
+    done
+}
+
+link_powershell_profile

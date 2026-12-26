@@ -34,6 +34,11 @@ if is_personal; then
             exit 1
         }
         op_sign="/mnt/c/Users/${win_user}/AppData/Local/Microsoft/WindowsApps/op-ssh-sign-wsl.exe"
+    elif is_windows; then
+        # The signer's location depends on how 1Password was installed.
+        local_app_data="$(cygpath -m "$LOCALAPPDATA")"
+        op_sign="$local_app_data/Microsoft/WindowsApps/op-ssh-sign.exe"
+        [ -x "$op_sign" ] || op_sign="$local_app_data/1Password/app/8/op-ssh-sign.exe"
     else
         op_sign='/opt/1Password/op-ssh-sign'
     fi
@@ -52,6 +57,9 @@ if is_personal; then
 EOF
     if is_wsl; then
         printf '[core]\n  sshCommand = ssh.exe\n' >>"$target"
+    elif is_windows; then
+        # 1Password's SSH agent is only reachable from Windows' own ssh, not Git's.
+        printf '[core]\n  sshCommand = C:/Windows/System32/OpenSSH/ssh.exe\n' >>"$target"
     fi
     info "rendered personal git identity + 1Password ssh signing into config/git/config.local"
     [ -x "$op_sign" ] || warn "1Password signer not found at ${op_sign}; commits will fail until it is installed"

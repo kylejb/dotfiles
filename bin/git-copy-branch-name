@@ -4,4 +4,9 @@
 
 branch=$(git rev-parse --abbrev-ref HEAD)
 echo "$branch"
-echo "$branch" | tr -d '\n' | tr -d ' ' | pbcopy
+if command -v pbcopy >/dev/null 2>&1; then
+    copy=pbcopy
+else
+    copy=clip.exe
+fi
+echo "$branch" | tr -d '\n' | tr -d ' ' | "$copy"

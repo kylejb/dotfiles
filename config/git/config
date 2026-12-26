@@ -17,31 +17,31 @@
 [format]
   pretty = %C(yellow)%h%Creset %s %C(red)(%an, %cr)%Creset
 [alias]
-  all = !$DOTFILES/bin/git-all
-  amend = !$DOTFILES/bin/git-amend
+  all = !${DOTFILES:-$HOME/.dotfiles}/bin/git-all
+  amend = !${DOTFILES:-$HOME/.dotfiles}/bin/git-amend
   br = branch
   ci = commit
   co = checkout
-  copy-branch-name = !$DOTFILES/bin/git-copy-branch-name
+  copy-branch-name = !${DOTFILES:-$HOME/.dotfiles}/bin/git-copy-branch-name
   count = !git shortlog -sn
-  credit = !$DOTFILES/bin/git-credit
-  delete-local-merged = !$DOTFILES/bin/git-delete-local-merged
+  credit = !${DOTFILES:-$HOME/.dotfiles}/bin/git-credit
+  delete-local-merged = !${DOTFILES:-$HOME/.dotfiles}/bin/git-delete-local-merged
   df = diff
-  edit-new = !$DOTFILES/bin/git-edit-new
+  edit-new = !${DOTFILES:-$HOME/.dotfiles}/bin/git-edit-new
   lg = log -p
   lp = log --pretty
-  nuke = !$DOTFILES/bin/git-nuke
+  nuke = !${DOTFILES:-$HOME/.dotfiles}/bin/git-nuke
   pr = pull --rebase
-  promote = !$DOTFILES/bin/git-promote
-  rank-contributors = !$DOTFILES/bin/git-rank-contributors
+  promote = !${DOTFILES:-$HOME/.dotfiles}/bin/git-promote
+  rank-contributors = !${DOTFILES:-$HOME/.dotfiles}/bin/git-rank-contributors
   st = status
-  track = !$DOTFILES/bin/git-track
-  undo = !$DOTFILES/bin/git-undo
-  unpushed = !$DOTFILES/bin/git-unpushed
-  unpushed-stat = !$DOTFILES/bin/git-unpushed-stat
-  up = !$DOTFILES/bin/git-up
+  track = !${DOTFILES:-$HOME/.dotfiles}/bin/git-track
+  undo = !${DOTFILES:-$HOME/.dotfiles}/bin/git-undo
+  unpushed = !${DOTFILES:-$HOME/.dotfiles}/bin/git-unpushed
+  unpushed-stat = !${DOTFILES:-$HOME/.dotfiles}/bin/git-unpushed-stat
+  up = !${DOTFILES:-$HOME/.dotfiles}/bin/git-up
   who = shortlog -s --
-  wtf = !$DOTFILES/bin/git-wtf
+  wtf = !${DOTFILES:-$HOME/.dotfiles}/bin/git-wtf
 [credential "https://github.com"]
 	helper = 
 	helper = !gh auth git-credential

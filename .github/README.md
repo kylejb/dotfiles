@@ -1,6 +1,6 @@
 # kylejb's dotfiles
 
-Supports macOS, Debian/Ubuntu, and Windows 11 through WSL.
+Supports macOS, Debian/Ubuntu, and Windows 11 (natively, with WSL as an option).
 
 > [!Warning]
 > Use at your own risk.
@@ -9,10 +9,10 @@ Supports macOS, Debian/Ubuntu, and Windows 11 through WSL.
 
 Script will download this repository to `~/.dotfiles` and will symlink the appropriate files to your home directory.
 
-- Windows (from an elevated PowerShell, then follow the Linux steps inside WSL):
+- Windows (turn on Developer Mode in Settings first, then use a normal PowerShell):
 
   ```ps1
-  Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass;
+  Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
   Invoke-Expression (Invoke-RestMethod -Uri "https://raw.githubusercontent.com/kylejb/dotfiles/HEAD/installer.ps1")
   ```
 
@@ -39,19 +39,40 @@ dot     --uninstall   Remove symlinks (does NOT remove installed packages)
 dot -h, --help        Show usage
 ```
 
-Run `dot -u` from time to time to keep your environment fresh. On Windows, run
-`dot` inside WSL; it refuses to run in native Windows shells.
+Run `dot -u` from time to time to keep your environment fresh.
 
 ## Windows
 
-Windows runs the Linux setup inside WSL, so there is one implementation to
-maintain. `installer.ps1` installs WSL with Ubuntu; from there, use the normal
-Linux install and `dot`.
+Windows runs the same scripts as macOS and Linux, through the bash that ships with
+Git for Windows (see [ADR 0002](../docs/adr/0002-native-windows-through-gits-bash.md)).
+What differs:
+
+- **Developer Mode** must be on, because Windows blocks symlinks without it. Device
+  Portal and Device Discovery can stay off.
+- **RemoteSigned** in the install step lets PowerShell load the profile that
+  `dot -a` adds. It covers Starship, `dot`, and the shortcuts from
+  `git/aliases.zsh` with a `w` prefix (`wgs`, `wgc`, ...), because PowerShell
+  already uses `gc`, `gl`, `gp` and `gcb`.
+- **winget** installs the GitHub CLI and Starship. Install the Fira Code font by hand.
+- **1Password** needs "Use the SSH Agent" on under Settings > Developer. On the
+  `personal` profile, Git then uses it for SSH and signing.
+- **An existing `~/.gitconfig`** wins over these dotfiles. `dot -a` lists the
+  settings it overrides; it never edits the file.
+- zsh, SSH config, gnupg, mise and uv are not set up. `git wtf` and
+  `git rank-contributors` need Ruby.
+
+### WSL
+
+WSL is optional and uses the Linux install in its own clone. Install it from an
+elevated PowerShell, restart, then follow the Linux steps inside Ubuntu:
+
+```ps1
+wsl --install -d Ubuntu
+```
 
 On the `personal` profile in WSL, git signs through the 1Password app on
-Windows, using `op-ssh-sign-wsl.exe` and `ssh.exe`.
-
-This path has not been tested on a real Windows machine yet.
+Windows, using `op-ssh-sign-wsl.exe` and `ssh.exe`. This path is untested and has
+known problems: see [#13](https://github.com/kylejb/dotfiles/issues/13).
 
 ## Machine profiles
 
@@ -79,9 +100,8 @@ only the signer's path is written into the config.
 
 ## AI agent configs
 
-`ai/apply.sh` links the shared `ai/AGENTS.md` to `~/.claude/CLAUDE.md` and
-`~/.codex/AGENTS.md`, and links each skill in `ai/skills/` into
-`~/.claude/skills/`. After adding or deleting a skill, run `dot -a`: it links
+`ai/apply.sh` links the shared `ai/AGENTS.md` to `~/.claude/CLAUDE.md`, and links
+each skill in `ai/skills/` into `~/.claude/skills/`. After adding or deleting a skill, run `dot -a`: it links
 new skills and removes the links of deleted ones.
 
 `~/.claude/settings.json` is not managed, because Claude Code rewrites it.
@@ -103,7 +123,7 @@ deliberate, not redundant — do not "centralize" it into `bin/dot`:
 
 Net effect: every script runs correctly via `dot`, via `installer.sh`,
 when called internally by `bootstrap`, and standalone for debugging. `dot` is
-the user-facing CLI (flags, help, platform guard); it is not the only caller.
+the user-facing CLI (flags, help); it is not the only caller.
 
 ## Structure
 

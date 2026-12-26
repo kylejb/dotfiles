@@ -1,7 +1,9 @@
 # Dotfiles
 
-A cross-platform (macOS, Linux, Windows through WSL2) personal environment managed as
-bespoke POSIX `sh` — see [ADR 0001](docs/adr/0001-bespoke-posix-sh-over-dotfiles-manager.md).
+A cross-platform (macOS, Linux, Windows) personal environment managed as bespoke
+POSIX `sh` — see [ADR 0001](docs/adr/0001-bespoke-posix-sh-over-dotfiles-manager.md).
+Windows runs the same scripts through Git's bash — see
+[ADR 0002](docs/adr/0002-native-windows-through-gits-bash.md).
 
 ## Language
 

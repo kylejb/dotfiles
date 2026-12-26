@@ -14,13 +14,19 @@ export DOTFILES="${DOTFILES:-$HOME/.dotfiles}"
 . "${DOTFILES}/utils.sh"
 
 title 'Uninstalling kylejb/dotfiles'
-warn 'This does not remove packages/tools installed with Homebrew, apt, or Chocolatey.'
+warn 'This does not remove packages/tools installed with Homebrew, apt, or winget.'
 
 # Every link into $DOTFILES under a dot-entry of $HOME (~/.zshrc, ~/.config/*,
 # ~/.claude/skills/*, ...), so a new link never needs listing here. Only
 # dot-entries are scanned: that skips macOS's privacy-protected folders
 # (Documents, Desktop, ...) and the repo itself is pruned.
-find "$HOME"/.[!.]* -maxdepth 2 -path "$DOTFILES" -prune -o -type l -print 2>/dev/null |
+set -- "$HOME"/.[!.]*
+if is_windows; then
+    # Windows apps keep their config here instead.
+    appdata="$(cygpath -u "$APPDATA")"
+    set -- "$@" "$appdata/Code" "$appdata/GitHub CLI"
+fi
+find "$@" -maxdepth 2 -path "$DOTFILES" -prune -o -type l -print 2>/dev/null |
     while IFS= read -r link; do
         is_dotfiles_link "$link" || continue
         info "Removing ~${link#"$HOME"}"

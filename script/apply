@@ -20,20 +20,34 @@ export DOTFILES="${DOTFILES:-$HOME/.dotfiles}"
 
 is_personal || is_work || warn "no valid machine profile; write personal or work to $(profile_file)"
 
+require_symlinks() {
+    probe="$(mktemp -u)"
+    ln -s "$DOTFILES/utils.sh" "$probe" 2>/dev/null ||
+        error 'Windows refused to create a symlink. Turn on Developer Mode in Settings, then run dot -a.'
+    rm "$probe"
+}
+
 setup_symlinks() {
     title 'Creating symlinks'
 
-    # *.symlink files -> $HOME/.<name>
-    find -H "$DOTFILES" -maxdepth 3 -name '*.symlink' | while IFS= read -r file; do
-        safe_link "$file" "$HOME/.$(basename "$file" '.symlink')"
-    done
+    # *.symlink files -> $HOME/.<name>. They are all zsh files, unused on Windows.
+    if ! is_windows; then
+        find -H "$DOTFILES" -maxdepth 3 -name '*.symlink' | while IFS= read -r file; do
+            safe_link "$file" "$HOME/.$(basename "$file" '.symlink')"
+        done
+    fi
 
     # config/<name> -> ~/.config/<name> (safe_link creates ~/.config as needed)
     find "$DOTFILES/config" -mindepth 1 -maxdepth 1 2>/dev/null | while IFS= read -r config; do
+        if is_windows; then
+            # Not used on Windows, or (gh) read from elsewhere: see windows/apply.sh.
+            case "$config" in */1Password | */gh | */mise) continue ;; esac
+        fi
         safe_link "$config" "$HOME/.config/$(basename "$config")"
     done
 }
 
+! is_windows || require_symlinks
 setup_symlinks
 title 'Applying topic configs'
 run_topic_scripts apply.sh

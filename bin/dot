@@ -8,14 +8,6 @@
 
 export DOTFILES="${DOTFILES:-$HOME/.dotfiles}"
 
-# On Windows, dot runs inside WSL, where uname reports Linux.
-case "$(uname | tr '[:upper:]' '[:lower:]')" in
-*mingw* | *msys* | *cygwin*)
-    echo 'Native Windows shells are not supported. Run dot inside WSL (see installer.ps1).' >&2
-    exit 1
-    ;;
-esac
-
 displayUsageAndExit() {
     echo 'dot -- dotfiles management'
     echo ''

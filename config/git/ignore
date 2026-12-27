@@ -405,11 +405,10 @@ secring.*
 sftp-config.json
 
 ## dotenv / environment variables file
-*.ini
 .env.*
 *.env
 secrets.*
-private.*
+private.key
 
 ## Oh-my-zsh
 .oh-my-zsh

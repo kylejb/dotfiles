@@ -26,8 +26,9 @@ A topic's refresh step. Best-effort: one failing step doesn't stop the next.
 
 **Runner**:
 A top-level `script/` orchestrator — `script/install`, `script/apply`,
-`script/update` — that runs one lifecycle script across all topics. A failing
-topic is reported and the rest still run; the runner fails if any did.
+`script/update` — that runs one lifecycle script across the topics that
+apply to the OS. A failing topic is reported and the rest still run; the runner
+fails if any did.
 
 **Profile**:
 A machine's identity class — `personal` or `work` — read from
@@ -36,5 +37,6 @@ The `work` profile must never invoke 1Password.
 _Avoid_: environment, machine type.
 
 **Self-contained script**:
-A script that sets its own `DOTFILES` fallback and sources `utils.sh` itself, so
-it runs correctly whether invoked by a runner or standalone.
+A script that sets its own `DOTFILES` fallback and sources `utils.sh` itself if it
+needs its functions, so it runs correctly whether invoked by a runner or
+standalone.

@@ -27,7 +27,8 @@ Everything is configurable from this folder. The main file you'll want to change
 ## Managing your environment with `dot`
 
 `dot` (in `bin/`, on your `$PATH` after install) is the single front door for
-managing these dotfiles:
+managing these dotfiles. On Windows it is a PowerShell function; from cmd, run
+`%USERPROFILE%\.dotfiles\bin\dot.cmd`:
 
 ```
 dot -i, --install     Install dotfiles (runs script/bootstrap)
@@ -112,18 +113,18 @@ new skills and removes the links of deleted ones.
 
 The setup scripts (`installer.sh`, `bin/dot`, `script/*`, `*/install.sh`,
 `*/apply.sh`, `*/update.sh`, `utils.sh`) are POSIX `sh` and **self-contained**:
-each sets `DOTFILES` (with a fallback) and sources `utils.sh` itself. This is
-deliberate, not redundant — do not "centralize" it into `bin/dot`:
+each sets `DOTFILES` (with a fallback) and, if it needs its functions, sources
+`utils.sh` itself. This is deliberate, not redundant — do not "centralize" it into `bin/dot`:
 
 - **`exec` does not preserve shell functions, only exported env.** `bin/dot`
   exports `DOTFILES` (which survives `exec`) but cannot hand down `utils.sh`'s
   functions (`is_macos`, `info`, …) — `exec` replaces the process image and
-  drops them. Each script must source `utils.sh` itself.
-- **First-time install bypasses `dot`.** `installer.sh` (run via `curl | sh`)
+  drops them. Each script that uses them must source `utils.sh` itself.
+- **First-time install on macOS and Linux bypasses `dot`.** `installer.sh` (run via `curl | sh`)
   sources `script/bootstrap` directly, before `dot` is on `$PATH`. So scripts
   can't assume `dot` set anything up.
 
-Net effect: every script runs correctly via `dot`, via `installer.sh`,
+Net effect: every script runs correctly via `dot`, via the installers,
 when called internally by `bootstrap`, and standalone for debugging. `dot` is
 the user-facing CLI (flags, help); it is not the only caller.
 
@@ -140,7 +141,7 @@ symlinked without extension into `$HOME` when you run `script/bootstrap`.
 There are a few special files in the hierarchy.
 
 - **bin/**: Anything in `bin/` will get added to your `$PATH` and be made
-  available everywhere.
+  available everywhere. On Windows, only `dot` and the Git aliases reach it.
 - **topic/\*.zsh**: Any files ending in `.zsh` get loaded into your
   environment.
 - **topic/path.zsh**: Any file named `path.zsh` is loaded first and is
@@ -166,8 +167,8 @@ These scripts are run as `sh "$script"`, which **ignores shebang flags** (a
 - **`update.sh` is best-effort** — no `set -e`; independent maintenance steps
   (update tool A, then tool B) shouldn't abort each other.
 - Every runner (`script/install`, `script/apply`, `script/update`) uses
-  `run_topic_scripts` from `utils.sh`: it runs each topic's script in sorted
-  order, warns on each failure, keeps going, and exits non-zero if any failed.
+  `run_topic_scripts` from `utils.sh`: it runs the script of each topic that applies
+  to the OS in sorted order, warns on each failure, keeps going, and exits non-zero if any failed.
   So one failure neither kills the batch nor passes silently. A failed install
   batch stops `bootstrap` before shell and config setup.
 

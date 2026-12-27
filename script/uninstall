@@ -17,12 +17,12 @@ title 'Uninstalling kylejb/dotfiles'
 warn 'This does not remove packages/tools installed with Homebrew, apt, or winget.'
 
 # Every link into $DOTFILES under a dot-entry of $HOME (~/.zshrc, ~/.config/*,
-# ~/.claude/skills/*, ...), so a new link never needs listing here. Only
+# ~/.claude/skills/*, ...), so a new link there never needs listing. Only
 # dot-entries are scanned: that skips macOS's privacy-protected folders
 # (Documents, Desktop, ...) and the repo itself is pruned.
 set -- "$HOME"/.[!.]*
 if is_windows; then
-    # Windows apps keep their config here instead.
+    # Windows apps keep their config here instead. List each app that has links.
     appdata="$(cygpath -u "$APPDATA")"
     set -- "$@" "$appdata/Code" "$appdata/GitHub CLI"
 fi

@@ -14,12 +14,12 @@ report_gitconfig_overrides() {
     overrides="$({
         git config --file "$DOTFILES/config/git/config" --includes --list
         echo
-        git config --file "$HOME/.gitconfig" --list
+        git config --file "$HOME/.gitconfig" --includes --list
     } | awk -F= '
         BEGIN { file = 1 }
         $0 == "" { file = 2; next }
         { value[file, $1] = value[file, $1] "\n" $0; if (file == 2) names[$1] }
-        END { for (n in names) if ((1, n) in value && value[1, n] != value[2, n]) print "    " n }
+        END { for (n in names) if (n != "include.path" && (1, n) in value && value[1, n] != value[2, n]) print "    " n }
     ' | sort)"
     [ -z "$overrides" ] ||
         warn "$(printf '%s\n%s' "~/.gitconfig overrides these settings from dotfiles:" "$overrides")"

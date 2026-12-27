@@ -7,6 +7,7 @@
 # edit them in your editor next. Why waste time clicking around like some sort
 # of plebian when you can just run another command?
 
-# Unquoted, because EDITOR can hold flags, such as "code -w".
+# EDITOR is unquoted because it can hold flags, such as "code -w". -r skips the
+# editor when there are no new files.
 # shellcheck disable=SC2086
-${EDITOR:-code} "$(git ls-files --others --exclude-standard)"
+git ls-files -z --others --exclude-standard | xargs -0 -r ${EDITOR:-code}

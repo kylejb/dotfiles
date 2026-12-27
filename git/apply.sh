@@ -38,7 +38,8 @@ if is_personal; then
         # The signer's location depends on how 1Password was installed.
         local_app_data="$(cygpath -m "$LOCALAPPDATA")"
         op_sign="$local_app_data/Microsoft/WindowsApps/op-ssh-sign.exe"
-        [ -x "$op_sign" ] || op_sign="$local_app_data/1Password/app/8/op-ssh-sign.exe"
+        old_op_sign="$local_app_data/1Password/app/8/op-ssh-sign.exe"
+        if [ ! -x "$op_sign" ] && [ -x "$old_op_sign" ]; then op_sign="$old_op_sign"; fi
     else
         op_sign='/opt/1Password/op-ssh-sign'
     fi

@@ -24,5 +24,5 @@ this time.
   across macOS, Linux, and Windows.
 - Windows cannot share the `sh` implementation for free; it needs either a parallel
   implementation or a POSIX shell to run the same scripts. Resolved: Windows runs
-  these scripts inside WSL (see the README).
+  these scripts through Git's bash (see [ADR 0002](0002-native-windows-through-gits-bash.md)).
 - Revisit if cross-platform maintenance cost outgrows the value of zero-dependency.

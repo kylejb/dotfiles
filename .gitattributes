@@ -1,0 +1,4 @@
+# The setup scripts run under sh everywhere, including Git's bash on Windows,
+# so check out LF even when core.autocrlf is on. cmd.exe needs CRLF.
+* text=auto eol=lf
+*.cmd text eol=crlf

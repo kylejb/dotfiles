@@ -31,7 +31,6 @@ export GIT_EDITOR="code -w"
 export VISUAL="code"
 
 # git
-export GH_CONFIG=$XDG_CONFIG_HOME/gh
 export GIT_MERGE_AUTOEDIT='no'        # require message when merging
 export GIT_REVIEW_BASE=main           # see gitconfig
 

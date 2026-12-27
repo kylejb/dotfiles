@@ -141,9 +141,26 @@ safe_link() {
     info "linked ~${_sl_target#"$HOME"} -> $_sl_src"
 }
 
+# Stop when Windows won't create symlinks.
+require_symlinks() {
+    _rs_probe="$(mktemp -u)"
+    ln -s "$DOTFILES/utils.sh" "$_rs_probe" 2>/dev/null ||
+        error 'Windows refused to create a symlink. Turn on Developer Mode in Settings, then run dot again.'
+    rm "$_rs_probe"
+}
+
 #####################
 # Topic scripts     #
 #####################
+
+# False for a topic script that has nothing to do on this machine.
+topic_applies() {
+    case "$1" in
+    windows/*) is_windows ;;
+    gnupg/* | linux/* | mise/* | ssh/* | uv/*) ! is_windows ;;
+    vscode/*) ! is_windows || command_exists code ;;
+    esac
+}
 
 # Run every topic's $1 (install.sh, apply.sh or update.sh) in a stable order.
 # A failing script is reported and the rest still run; returns non-zero if any
@@ -153,6 +170,7 @@ run_topic_scripts() {
     _rts_status=0
     while IFS= read -r _rts_file; do
         [ -n "$_rts_file" ] || continue
+        topic_applies "${_rts_file#"$DOTFILES"/}" || continue
         info "Running ${_rts_file#"$DOTFILES"/}"
         sh "$_rts_file" </dev/null || {
             warn "failed: ${_rts_file#"$DOTFILES"/}"
@@ -173,15 +191,25 @@ EOF
 is_macos() { [ "$(uname -s)" = 'Darwin' ]; }
 is_linux() { [ "$(uname -s)" = 'Linux' ]; }
 is_wsl() { is_linux && grep -qi microsoft /proc/version 2>/dev/null; }
+# Native Windows, under the bash that ships with Git for Windows.
+is_windows() { case "$(uname -s)" in MINGW* | MSYS*) return 0 ;; *) return 1 ;; esac }
 
-# Platform family: macos | linux | unknown
+# Platform family: macos | linux | windows | unknown
 get_os() {
     case "$(uname -s)" in
     Darwin) echo 'macos' ;;
     Linux) echo 'linux' ;;
+    MINGW* | MSYS*) echo 'windows' ;;
     *) echo 'unknown' ;;
     esac
 }
+
+if is_windows; then
+    # Make ln create real symlinks and fail when it can't; its default is to copy.
+    export MSYS=winsymlinks:nativestrict
+    # readlink reports /c/... paths, so compare against the same form.
+    DOTFILES="$(cygpath -u "$DOTFILES")"
+fi
 
 # True on Debian, Ubuntu, and their derivatives (Mint, Pop!_OS, Raspbian, ...),
 # which name debian or ubuntu in ID or ID_LIKE.

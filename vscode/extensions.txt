@@ -1,0 +1,10 @@
+aaron-bond.better-comments
+christian-kohler.path-intellisense
+dbaeumer.vscode-eslint
+eamodio.gitlens
+esbenp.prettier-vscode
+golang.go
+gruntfuggly.todo-tree
+jasonlhy.hungry-delete
+mhutchie.git-graph
+ms-vscode-remote.remote-containers

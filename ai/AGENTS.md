@@ -7,7 +7,7 @@ Global working agreement for all Agents.
 When a request depends on recency (e.g., "latest", "current", "today", "as of now"):
 
 1. **Establish the current date/time** and state it explicitly in ISO format.
-   - Preferred: `date -Is` (timestamp).
+   - Preferred: `date -Is` (timestamp); in PowerShell, `Get-Date -Format o`.
 
 2. **Prefer official / primary sources** when researching:
    - Upstream vendor docs for any dependency (language runtime, framework, cloud provider, etc.)
@@ -54,9 +54,10 @@ When a request depends on recency (e.g., "latest", "current", "today", "as of no
 
 ### Container-first policy (REQUIRED)
 
-- Codex must **never** install system packages on the host unless explicitly instructed.
+- **Never** install system packages on the host unless explicitly instructed.
 - Prefer container images to supply all tooling used by the project.
 - For code projects and dependencies: **use containers by default**.
+- Exception: projects that need the native Windows toolchain (for example Visual Studio C++ or game engines) build directly on Windows.
 - If the repo has an existing container workflow (Dockerfile/compose/Makefile targets), follow it.
 - If the repo has no container workflow, create a minimal one.
 - Keep repo-specific container details in the repo’s `AGENTS.md`.

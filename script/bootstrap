@@ -74,6 +74,8 @@ install_tools() {
         else
             warn 'No installer for this Linux distro. Skipping package install...'
         fi
+    elif is_windows; then
+        info 'Detected Windows; windows/install.sh installs the packages'
     else
         warn 'Unsupported platform. Skipping package install...'
     fi
@@ -89,11 +91,13 @@ set_macos_defaults() {
 main() {
     title 'Installing dotfiles...'
 
-    init
+    # Check before installing anything, because applying the config needs them.
+    ! is_windows || require_symlinks
+    is_windows || init
     setup_profile
     install_tools
     run_installers
-    setup_shell
+    is_windows || setup_shell
     # symlinks + topic config renderers (also runnable standalone via dot --apply)
     "${DOTFILES}/script/apply" || warn 'some appliers failed; see above'
     set_macos_defaults

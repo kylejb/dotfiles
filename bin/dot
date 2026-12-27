@@ -1,10 +1,14 @@
-#!/bin/sh -e
+#!/bin/sh
 #
 # dot
 #
 # `dot` is the single front door for managing these dotfiles: installation,
 # updates, applying macOS defaults, and uninstall. Run it periodically to make
 # sure you're on the latest and greatest.
+#
+# set -e here, not in the shebang: dot.cmd runs this as `bash dot`, which ignores
+# shebang flags.
+set -e
 
 export DOTFILES="${DOTFILES:-$HOME/.dotfiles}"
 

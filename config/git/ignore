@@ -408,7 +408,12 @@ sftp-config.json
 .env.*
 *.env
 secrets.*
+private.asc
+private.gpg
 private.key
+private.p8
+private.pfx
+private.ppk
 
 ## Oh-my-zsh
 .oh-my-zsh

@@ -20,8 +20,9 @@ Windows. Git is needed anyway, so this keeps the zero-dependency rule of
 
 - Real symlinks need Windows Developer Mode. `dot -a` stops and says so when it is
   off, because Git's bash would otherwise make copies that silently go stale.
-- PowerShell is used only where Windows requires it: `installer.ps1` and
-  `windows/profile.ps1`.
+- PowerShell is used only where Windows requires it: `installer.ps1`,
+  `windows/profile.ps1`, and the step in `windows/apply.sh` that adds the profile
+  line.
 - `topic_applies` in `utils.sh` lists the topics that don't apply to an OS.
 - Windows and WSL each need their own clone, because rendered files such as
   `config/git/config.local` differ between them.

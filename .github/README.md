@@ -54,8 +54,9 @@ What differs:
   `git/aliases.zsh` with a `w` prefix (`wgs`, `wgc`, ...), because PowerShell
   already uses `gc`, `gl`, `gp` and `gcb`.
 - **winget** installs the GitHub CLI and Starship. Install the Fira Code font by hand.
-- **1Password** needs "Use the SSH Agent" on under Settings > Developer. On the
-  `personal` profile, Git then uses it for SSH and signing.
+- **1Password** needs "Use the SSH Agent" on under Settings > Developer, and
+  Windows' own "OpenSSH Authentication Agent" service stopped and disabled. On the
+  `personal` profile, Git then uses 1Password for SSH and signing.
 - **An existing `~/.gitconfig`** wins over these dotfiles. `dot -a` lists the
   settings it overrides; it never edits the file.
 - zsh, SSH config, gnupg, mise and uv are not set up. `git wtf` and

@@ -52,7 +52,8 @@ What differs:
 - **RemoteSigned** in the install step lets PowerShell load the profile that
   `dot -a` adds. It covers Starship, `dot`, and the shortcuts from
   `git/aliases.zsh` with a `w` prefix (`wgs`, `wgc`, ...), because PowerShell
-  already uses `gc`, `gl`, `gp` and `gcb`.
+  already uses `gc`, `gl`, `gp` and `gcb`. If you install PowerShell 7
+  later, run `dot -a` again: it has its own profile.
 - **winget** installs the GitHub CLI and Starship. Install the Fira Code font by hand.
 - **1Password** needs "Use the SSH Agent" on under Settings > Developer, and
   Windows' own "OpenSSH Authentication Agent" service stopped and disabled. On the

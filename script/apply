@@ -32,9 +32,11 @@ setup_symlinks() {
 
     # config/<name> -> ~/.config/<name> (safe_link creates ~/.config as needed)
     find "$DOTFILES/config" -mindepth 1 -maxdepth 1 2>/dev/null | while IFS= read -r config; do
+        # gh keeps its sign-in in the same folder, so gh/apply.sh links only its settings.
+        case "$config" in */gh) continue ;; esac
         if is_windows; then
-            # Not used on Windows, or (gh) read from elsewhere: see windows/apply.sh.
-            case "$config" in */1Password | */gh | */mise) continue ;; esac
+            # Not used on Windows.
+            case "$config" in */1Password | */mise) continue ;; esac
         fi
         safe_link "$config" "$HOME/.config/$(basename "$config")"
     done

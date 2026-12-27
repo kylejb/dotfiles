@@ -50,7 +50,3 @@ link_powershell_profile() {
 }
 
 link_powershell_profile
-
-# gh reads its config from here on Windows. Only the settings are linked: gh
-# writes the signed-in account to hosts.yml next to it.
-safe_link "$DOTFILES/config/gh/config.yml" "$(cygpath -u "$APPDATA")/GitHub CLI/config.yml"
